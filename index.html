@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 AI Study Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Roboto', sans-serif; background:#f0f4f8; color:#333; padding:20px;}
+h1{text-align:center; color:#2c3e50; margin-bottom:30px;}
+.container{max-width:900px; margin:auto; background:white; padding:30px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+.select-section, .actions-section{margin-top:20px;}
+select{width:100%; padding:12px; font-size:16px; border-radius:6px; border:1px solid #ccc;}
+.actions-section{display:flex; flex-direction:column; margin-top:25px;}
+@media(min-width:600px){.actions-section{flex-direction:row; gap:15px;}}
+.card{background:#eef3f9; padding:20px; border-radius:10px; text-align:center; transition:0.3s; cursor:pointer; flex:1;}
+.card:hover{background:#d0e2f5;}
+.card h3{margin-bottom:10px; color:#2c3e50;}
+.card p{color:#555;}
+.icon{font-size:30px; margin-bottom:10px; display:block;}
+#aiOutput{margin-top:30px; background:#f4f6fb; padding:20px; border-radius:10px; max-height:500px; overflow:auto;}
+#aiOutput h3{margin-bottom:15px;}
+#aiOutput p{margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<h1>📚 AI Student Study Portal</h1>
+
+<div class="container">
+
+<div class="select-section">
+<h3>Select Course/Class</h3>
+<select id="course" onchange="updateSubjects()">
+<option value="">--Select Course--</option>
+<option value="10th">10th Class</option>
+<option value="inter">Intermediate</option>
+<option value="degree">Degree Engineering</option>
+<option value="pg">Post Graduate</option>
+</select>
+
+<h3>Select Subject</h3>
+<select id="subject">
+<option>Select Course First</option>
+</select>
+</div>
+
+<div class="actions-section">
+<div class="card" onclick="generateMockTest()">
+<span class="icon">🤖</span>
+<h3>AI Mock Test</h3>
+<p>Generate practice questions instantly</p>
+</div>
+
+<div class="card" onclick="generateImportantQuestions()">
+<span class="icon">⭐</span>
+<h3>Important Questions</h3>
+<p>Generate key questions for your subject</p>
+</div>
+
+<div class="card" onclick="openPreviousPaper()">
+<span class="icon">📄</span>
+<h3>Previous Question Paper</h3>
+<p>Open the PDF of past papers</p>
+</div>
+</div>
+
+<div id="aiOutput">
+<h3>📌 Output will appear here</h3>
+<p>Select a course, subject, and click a button to see AI-generated content.</p>
+</div>
+
+</div>
+
+<script>
+// Subjects per course
+const courseSubjects = {
+  "10th":["Mathematics","Science","Social Studies","English","Hindi"],
+  "inter":["Physics","Chemistry","Mathematics","Biology","English"],
+  "degree":["Computer Science","Data Structures","Operating Systems","Database Systems","Mathematics","Electrical Engineering","Civil Engineering"],
+  "pg":["Machine Learning","Artificial Intelligence","Big Data","Cloud Computing","Advanced Algorithms","Data Science"]
+};
+
+// AI-generated questions
+const aiQuestions = {
+  "Mathematics": { mock:["Solve x+5=10","Find HCF of 12 and 18","Integrate x^2 dx"], important:["Pythagoras theorem","Linear equations"], previous:["Sample Q1","Sample Q2"] },
+  "Science": { mock:["Explain photosynthesis","Define force"], important:["Photosynthesis process","Newton's laws"], previous:["Sample Q1","Sample Q2"] },
+  "Physics": { mock:["Newton's 2nd law problem"], important:["Work and energy"], previous:["Sample Q1"] },
+  "Computer Science": { mock:["Explain algorithm design"], important:["Algorithms","Data structures"], previous:["Sample Q1"] },
+  "Machine Learning": { mock:["Define supervised learning"], important:["Machine learning basics"], previous:["Sample Q1"] }
+};
+
+// Previous papers PDFs
+const previousPapers = {
+  "Mathematics":"https://ncert.nic.in/textbook/pdf/jemh1ps.pdf",
+  "Science":"https://ncert.nic.in/textbook/pdf/jesc1ps.pdf",
+  "Physics":"https://ncert.nic.in/textbook/pdf/leph1ps.pdf",
+  "Computer Science":"https://www.vssut.ac.in/lecture_notes/lecture1428551226.pdf",
+  "Machine Learning":"https://www.cs.cmu.edu/~adamchik/15-121/lectures/trees/trees.pdf"
+};
+
+// Update subjects dropdown
+function updateSubjects(){
+  let course = document.getElementById("course").value;
+  let subjectSelect = document.getElementById("subject");
+  subjectSelect.innerHTML="";
+  if(course && courseSubjects[course]){
+    courseSubjects[course].forEach(sub=>{
+      let option=document.createElement("option");
+      option.value=sub; option.text=sub;
+      subjectSelect.appendChild(option);
+    });
+  } else {
+    let option=document.createElement("option");
+    option.text="Select Course First";
+    subjectSelect.appendChild(option);
+  }
+}
+
+// Generate AI Mock Test
+function generateMockTest(){
+  let subject=document.getElementById("subject").value;
+  if(!subject){ alert("Select subject"); return;}
+  let questions = aiQuestions[subject]?.mock || ["No mock questions available."];
+  let output = `<h3>🤖 AI Mock Test - ${subject}</h3>`;
+  questions.forEach((q,i)=>{output+=`<p>${i+1}. ${q}</p>`});
+  document.getElementById("aiOutput").innerHTML = output;
+}
+
+// Generate Important Questions
+function generateImportantQuestions(){
+  let subject=document.getElementById("subject").value;
+  if(!subject){ alert("Select subject"); return;}
+  let questions = aiQuestions[subject]?.important || ["No important questions available."];
+  let output = `<h3>⭐ Important Questions - ${subject}</h3>`;
+  questions.forEach((q,i)=>{output+=`<p>${i+1}. ${q}</p>`});
+  document.getElementById("aiOutput").innerHTML = output;
+}
+
+// Open Previous Paper PDF
+function openPreviousPaper(){
+  let subject=document.getElementById("subject").value;
+  if(!subject){ alert("Select subject"); return;}
+  if(previousPapers[subject]){
+    window.open(previousPapers[subject], "_blank");
+  } else {
+    alert("PDF not available for this subject.");
+  }
+}
+</script>
+
+</body>
+</html>
